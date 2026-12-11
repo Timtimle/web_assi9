@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            Xác nhận OTP
+        </title>
+        <link rel="stylesheet" th:href="@{/css/app.css}">
+    </head>
+    <body>
+        <section class="panel">
+            <h1>
+                Nhập OTP đăng ký
+            </h1>
+            <p class="hint">
+                Hết hạn sau 10 phút. Demo mặc định: kiểm tra terminal ứng dụng để lấy OTP.
+            </p>
+            <p th:if="${error}" class="error" th:text="${error}">
+            </p>
+            <p th:if="${success}" class="notice" th:text="${success}">
+            </p>
+            <form method="post" th:action="@{/verify-otp}">
+                <label>
+                    Email
+                </label>
+                <input name="email" th:value="${email}" readonly>
+                <label>
+                    Mã 6 chữ số
+                </label>
+                <input name="code" pattern="[0-9]{6}" required>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button>
+                    Xác nhận
+                </button>
+            </form>
+            <form method="post" th:action="@{/resend-otp}">
+                <input type="hidden" name="email" th:value="${email}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="btn-alt">
+                    Gửi lại mã
+                </button>
+            </form>
+        </section>
+    </body>
+</html>

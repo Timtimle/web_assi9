@@ -1,0 +1,149 @@
+:root {
+    font-family: system-ui,-apple-system,'Segoe UI',sans-serif;
+    color: #e9edf8;
+    background: #0f172a
+}
+* {
+    box-sizing: border-box
+}
+body {
+    margin: 0
+}
+a {
+    color: #9dc6ff
+}
+header {
+    background: #17223a;
+    border-bottom: 1px solid #334155;
+    padding: 18px max(20px,calc((100vw - 980px)/2));
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: space-between
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap
+}
+nav form {
+    display: inline
+}
+.brand {
+    font-weight: 750;
+    font-size: 1.2rem;
+    color: white;
+    text-decoration: none
+}
+main {
+    max-width: 980px;
+    margin: 40px auto;
+    padding: 0 18px
+}
+.panel {
+    max-width: 480px;
+    margin: 70px auto;
+    padding: 30px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px
+}
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px
+}
+input,select,textarea {
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    min-height: 40px;
+    padding: 8px 10px;
+    width: 100%;
+    margin: 5px 0 15px
+}
+button,.btn {
+    border: 0;
+    border-radius: 7px;
+    background: #60a5fa;
+    color: #07152c;
+    font-weight: 700;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer
+}
+.btn-alt {
+    background: #334155;
+    color: white
+}
+.danger {
+    background: #fca5a5
+}
+label {
+    display: block;
+    font-weight: 600;
+    margin-top: 8px
+}
+.notice {
+    background: #164e63;
+    padding: 12px;
+    border-radius: 8px
+}
+.error {
+    background: #7f1d1d;
+    padding: 12px;
+    border-radius: 8px
+}
+.badge {
+    padding: 4px 8px;
+    background: #334155;
+    border-radius: 20px;
+    font-size: .85rem
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1e293b
+}
+td,th {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #334155
+}
+td form {
+    display: inline
+}
+.row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap
+}
+.row>* {
+    flex: 1
+}
+.row a,.row button {
+    flex: 0
+}
+.avatar {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 100%;
+    background: #334155
+}
+.hint {
+    font-size: .9rem;
+    color: #cbd5e1
+}
+.pager {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center
+}

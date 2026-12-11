@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" >
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            VD1_Login_Email
+        </title>
+        <link rel="stylesheet" th:href="@{/css/app.css}">
+    </head>
+    <body>
+        <div th:replace="~{fragments/header :: header}">
+        </div>
+        <main >
+            <h1>
+                Email Login
+            </h1>
+            <div class="card">
+                <h2 th:text="${currentUser.fullName}">
+                    User
+                </h2>
+                <p>
+                    Email:
+                    <span th:text="${currentUser.email}">
+                        email
+                    </span>
+                </p>
+                <p>
+                    Vai trò:
+                    <span th:text="${currentUser.role}">
+                        USER
+                    </span>
+                </p>
+                <p>
+                    Thông tin đăng nhập đã được xác thực bằng Spring Security.
+                </p>
+            </div>
+        </main>
+    </body>
+</html>

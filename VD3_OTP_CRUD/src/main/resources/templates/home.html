@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            Week 14 • Security
+        </title>
+        <link rel="stylesheet" th:href="@{/css/app.css}">
+    </head>
+    <body>
+        <div th:replace="~{fragments/header :: header}">
+        </div>
+        <main>
+            <h1>
+                Spring Boot 4 + Spring Security 7
+            </h1>
+            <p class="hint">
+                Ví dụ 3 — OTP, phân quyền, CRUD, tìm kiếm, phân trang, hình ảnh.
+            </p>
+            <div class="row">
+                <div class="card">
+                    <h2 th:text="${totalUsers}">
+                        0
+                    </h2>
+                    Tổng người dùng
+                </div>
+                <div class="card">
+                    <h2 th:text="${totalProducts}">
+                        0
+                    </h2>
+                    Tổng sản phẩm
+                </div>
+                <div class="card">
+                    <h2 th:text="${myProducts}">
+                        0
+                    </h2>
+                    Sản phẩm của tôi
+                </div>
+            </div>
+            <div class="card">
+                <h2>
+                    Xin chào,
+                    <span th:text="${viewer.fullName}">
+                        Student
+                    </span>
+                </h2>
+                <p>
+                    Vai trò hiện tại:
+                    <b th:text="${viewer.roleName}">
+                        USER
+                    </b>
+                </p>
+                <p>
+                    USER chỉ quản lý sản phẩm của mình; ADMIN quản lý toàn bộ sản phẩm và tài khoản.
+                </p>
+                <a class="btn" th:href="@{/products}">
+                    Mở danh sách sản phẩm
+                </a>
+                <a th:if="${viewer.roleName == 'ADMIN'}" class="btn btn-alt" th:href="@{/users}">
+                    Quản lý người dùng
+                </a>
+            </div>
+        </main>
+    </body>
+</html>

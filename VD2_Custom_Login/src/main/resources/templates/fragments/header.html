@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <header th:fragment="header">
+            <a class="brand" th:href="@{/}">
+                Spring Security | VD2_Custom_Login
+            </a>
+            <nav>
+                <span th:if="${currentUser != null}" th:text="${currentUser.fullName}">
+                    User
+                </span>
+                <img class="avatar" th:if="${currentUser != null and currentUser.imageUrl != null}" th:src="${currentUser.imageUrl}" alt="avatar">
+                <span th:if="${currentUser != null}" class="badge" th:text="${currentUser.role}">
+                    Role
+                </span>
+                <form th:action="@{/logout}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit" class="btn-alt">
+                        Đăng xuất
+                    </button>
+                </form>
+            </nav>
+        </header>
+    </body>
+</html>

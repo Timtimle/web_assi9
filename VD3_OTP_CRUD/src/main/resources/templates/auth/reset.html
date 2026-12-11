@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            Đặt lại mật khẩu
+        </title>
+        <link rel="stylesheet" th:href="@{/css/app.css}">
+    </head>
+    <body>
+        <section class="panel">
+            <h1>
+                Đặt lại mật khẩu
+            </h1>
+            <p th:if="${error}" class="error" th:text="${error}">
+            </p>
+            <p th:if="${success}" class="notice" th:text="${success}">
+            </p>
+            <form method="post" th:action="@{/reset-password}">
+                <label>
+                    Email
+                </label>
+                <input name="email" th:value="${email}" type="email" required>
+                <label>
+                    OTP
+                </label>
+                <input name="code" pattern="[0-9]{6}" required>
+                <label>
+                    Mật khẩu mới
+                </label>
+                <input name="password" type="password" minlength="6" required>
+                <label>
+                    Nhập lại
+                </label>
+                <input name="confirm" type="password" minlength="6" required>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button>
+                    Đổi mật khẩu
+                </button>
+            </form>
+        </section>
+    </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            Form User
+        </title>
+        <link rel="stylesheet" th:href="@{/css/app.css}">
+    </head>
+    <body>
+        <div th:replace="~{fragments/header :: header}">
+        </div>
+        <section class="panel">
+            <h1 th:text="${editId == null ? 'Thêm User' : 'Sửa User'}">
+                User
+            </h1>
+            <p th:if="${error}" class="error" th:text="${error}">
+            </p>
+            <form method="post" th:object="${form}" th:action="${editId == null ? '/users/create' : '/users/edit/' + editId}">
+                <p class="error" th:if="${#fields.hasErrors('*')}">
+                    Thông tin không hợp lệ. Kiểm tra lại các trường.
+                </p>
+                <label>
+                    Username
+                </label>
+                <input th:field="*{username}" required>
+                <label>
+                    Email
+                </label>
+                <input th:field="*{email}" required type="email">
+                <label>
+                    Họ tên
+                </label>
+                <input th:field="*{fullName}" required>
+                <label>
+                    Password (bỏ trống khi sửa để giữ nguyên)
+                </label>
+                <input th:field="*{password}" type="password">
+                <label>
+                    Vai trò
+                </label>
+                <select th:field="*{roleName}">
+                    <option value="USER">
+                        USER
+                    </option>
+                    <option value="ADMIN">
+                        ADMIN
+                    </option>
+                </select>
+                <label>
+                    <input style="width:auto;min-height:auto" type="checkbox" th:field="*{enabled}">
+                    Active
+                </label>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button>
+                    Lưu
+                </button>
+                <a th:href="@{/users}">
+                    Hủy
+                </a>
+            </form>
+        </section>
+    </body>
+</html>

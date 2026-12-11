@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            Product Form
+        </title>
+        <link rel="stylesheet" th:href="@{/css/app.css}">
+    </head>
+    <body>
+        <div th:replace="~{fragments/header :: header}">
+        </div>
+        <section class="panel">
+            <h1 th:text="${editId == null ? 'Thêm sản phẩm' : 'Sửa sản phẩm'}">
+                Sản phẩm
+            </h1>
+            <p th:if="${error}" class="error" th:text="${error}">
+            </p>
+            <form enctype="multipart/form-data" method="post" th:object="${form}" th:action="${editId == null ? '/products/create' : '/products/edit/' + editId}">
+                <p class="error" th:if="${#fields.hasErrors('*')}">
+                    Thông tin không hợp lệ. Kiểm tra lại các trường.
+                </p>
+                <label>
+                    Tên sản phẩm
+                </label>
+                <input th:field="*{name}" required>
+                <label>
+                    Giá
+                </label>
+                <input th:field="*{price}" type="number" min="0" step="0.01" required>
+                <label>
+                    Mô tả
+                </label>
+                <textarea th:field="*{description}">
+                </textarea>
+                <label>
+                    Ảnh JPEG/PNG (tối đa 5MB)
+                </label>
+                <input type="file" name="image" accept="image/png,image/jpeg">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button>
+                    Lưu sản phẩm
+                </button>
+                <a th:href="@{/products}">
+                    Hủy
+                </a>
+            </form>
+        </section>
+    </body>
+</html>

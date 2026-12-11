@@ -1,0 +1,15 @@
+**/target/
+**/data/
+**/uploads/
+**/.env
+**/application-local.properties
+**/.idea/
+**/.settings/
+**/.classpath
+**/.project
+**/.vscode/
+*.log
+
+**/*.mv.db
+**/*.trace.db
+**/*.lock.db
